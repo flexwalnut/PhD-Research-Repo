@@ -1,0 +1,34 @@
+What it's about
+The paper tracks how AI systems have evolved through three stages — LLMs → MLLMs (multimodal) → Agents — and how "jailbreaking" (tricking models into producing harmful content) has evolved alongside them. It's essentially a big literature review (100+ papers) trying to organize a messy, fast-moving research area.
+The core framework
+Three stages of systems, each with bigger attack surfaces:
+
+LLMs: pure text in/out. Attacks = crafted prompts.
+MLLMs: add vision/audio. Attacks can now come through images or sound, not just text.
+Agents: LLMs + planning + tools + memory, acting autonomously. Attacks can hijack decision-making, not just generate bad text — e.g., make a shopping agent buy the wrong thing, or get an agent to leak admin credentials.
+
+Jailbreak attacks are categorized two ways:
+
+By impact — when it happens (training-time vs. inference-time) and at what level (prompt, inference, or model/gradient level).
+By attacker permissions — white-box (full model access) vs. black-box (only input/output access), each broken down further for LLMs, MLLMs, and Agents.
+
+Defenses are categorized two ways:
+
+By timing — input-side, output-side, or joint (both).
+By technique — rule-based, ML/DL-based, adversarial detection, or hybrid strategies.
+
+It also catalogs the datasets (e.g., AdvBench, JailbreakHub) and evaluation methods (human review, Perspective API, LLM-as-judge, keyword matching, custom metrics) used to measure all this.
+Gaps the authors identify in prior surveys
+
+Agent-specific jailbreaks are understudied
+No clean taxonomy for "hybrid" attacks that combine multiple strategies
+Poor mapping between methods and how they're actually evaluated
+Existing surveys go stale fast given how quickly the field moves
+
+Future directions they propose
+
+Better datasets & evaluation metrics — current datasets are too homogeneous (search-engine scraped data is repetitive, LLM-generated data is too "safe," manual data is expensive). They suggest combining generation methods and expanding into new modalities like video and biosignals (e.g., scraping terrorism/violence videos, pulling EEG/heart-rate data).
+Emerging modalities — as models start handling speech, video, and biosignals, expect new attack vectors (e.g., bypassing text filters via image or audio, or covert attacks via physiological signals).
+Multi-agent system security — this is flagged as the area with the highest stakes. A jailbroken LLM might just say something bad; a jailbroken agent can take real-world actions (send spam, make wrong purchases, leak data), so they see this as the most urgent next research frontier.
+
+They close with a brief ethics note acknowledging that jailbreak research itself walks a line — the goal is improving defenses, not enabling misuse.

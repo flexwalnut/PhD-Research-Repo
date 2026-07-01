@@ -1,0 +1,41 @@
+What the paper is about
+It's a survey on jailbreaking — getting LLMs and VLMs (vision-language models) to bypass their safety guardrails — covering both text-only and multimodal attacks/defenses in one unified framework. The authors argue jailbreaking is partly inevitable, stemming from structural issues: incomplete training data, ambiguous natural language, and inherent uncertainty in generation.
+Core framework: three dimensions
+1. Attacks
+On LLMs:
+
+Template attacks — nested fictional scenarios, roleplay, encoding tricks (e.g., CodeChameleon, ReNeLLM) that disguise harmful requests
+Steganography — hiding intent via ASCII art, ciphers, multi-language translation, or code-structured prompts
+In-context learning (ICL) attacks — poisoned demonstrations, multi-turn "Crescendo"-style escalation, decomposing a harmful prompt into innocuous sub-prompts
+Adversarial attacks — optimized suffixes (GCG, AutoDAN, I-GCG) that algorithmically find token sequences forcing compliance
+RL-based attacks — framing prompt mutation as a reward-driven search problem
+LLM-based attacks — using one LLM to generate/refine jailbreaks against another (GUARD, persuasion taxonomies, tree-of-thought search)
+Fine-tuning attacks — corrupting model safety via malicious or even seemingly benign fine-tuning data
+
+On VLMs:
+
+Prompt-based image injection (e.g., FigStep — converting harmful text into images to dodge text filters)
+Combined prompt + image perturbation (imperceptible noise + text changes together)
+Proxy model transfer — attacking a surrogate model and transferring adversarial examples to the real target
+
+2. Defenses
+
+Prompt-level — perplexity filters, paraphrasing/smoothing, input perturbation aggregation
+Model-level — safety fine-tuning, RLHF, backdoor-trigger security examples
+VLM-specific — prompt perturbation (JailGuard), response evaluation (ECSO), fine-tuning-based (AdaShield, DRESS)
+
+3. Evaluation metrics
+
+Attack Success Rate (ASR), Toxicity Score, Query/Time cost, plus VLM-specific metrics like Clean Accuracy and Output Attribute Success Rate (OASR)
+
+Hallucinations vs. jailbreaks
+A distinctive contribution: hallucinations are unintentional errors from incomplete knowledge, while jailbreaks are deliberately induced harmful outputs. But they interact — jailbreaks can exploit hallucination tendencies, and red-teaming evaluators often conflate the two, inflating apparent attack success rates. They highlight the BABYBLUE framework as a fix (multi-stage check: classification → coherence/context → instruction/knowledge/toxicity).
+Future directions they propose
+
+Automated, diversified attacks — GAN/RL-driven, especially cross-modal ones exploiting vision-text interplay
+Multimodal collaborative defense — cross-modal validation where text and image inputs verify each other
+Adaptive prompt perturbation/feedback defenses
+Standardized, comprehensive benchmarks — especially ones simulating multi-turn, realistic red-teaming (not just single-shot)
+Efficient fine-tuning defenses — lowering computational cost while maintaining safety
+Self-protecting models — systems that can dynamically lower confidence or refuse under attack
+Data privacy integration — combining differential privacy with adversarial training

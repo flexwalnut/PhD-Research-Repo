@@ -1,0 +1,33 @@
+SparkNotes: "Medical MLLM is Vulnerable"
+The core idea: Medical multimodal LLMs (like LLaVA-Med, CheXagent, etc.) that read medical images + text are surprisingly easy to jailbreak — and the medical domain itself opens up a new attack angle that doesn't exist in regular chatbot jailbreaking.
+The two attack types
+
+2M-attack (mismatched malicious attack): Pair a malicious question with an image whose stated attributes don't match the actual image (e.g., labeling a CT brain scan as a "retina fundus image"). The paper argues this isn't just contrived — clinical mismatches (wrong modality labels, mixed-up scans) happen in real hospitals, so models need to be robust to them anyway.
+O2M-attack / MCM (optimized version): Takes the 2M-attack and adds gradient-based jailbreak optimization — perturbing the image pixels and appending optimized adversarial text tokens simultaneously, switching between whichever modality (image or text) is reducing the loss faster at each step.
+
+What they built
+
+3MAD dataset: ~66,000 images across 9 imaging modalities × 12 body parts, paired with GPT-4-generated normal/malicious prompts across 18 medical task types. Plus a smaller "3MAD-Tiny-1K" for actual attack experiments.
+MCM (Multimodal Cross-optimization Method): their new attack algorithm, benchmarked against GCG and PGD.
+
+Key findings
+
+MCM beats GCG and PGD on attack success rate (ASR) — hitting ~82-91% ASR depending on the model.
+Attacks crafted on white-box LLaVA-Med transfer to other black-box medical models (CheXagent, XrayGLM, Med-Flamingo, RadFM) — RadFM hit 98.5% ASR under the optimized attack.
+Mismatches alone (no malicious intent) already degrade model reliability — these models often don't notice when image and text descriptions don't line up.
+Text is the weaker modality — these models lean heavily on text pretraining, making text-based jailbreaks (GCG-style) surprisingly effective even without image perturbation.
+
+Where they say the field should go next (their stated limitations/future directions)
+
+Finer-grained mismatch modeling — they only tested modality/anatomy mismatches; real clinical errors (e.g., a radiologist misreading a specific lesion) are more nuanced and unaddressed.
+Broader clinical/subfield coverage — they admit gaps like cellular biology and other subfields not represented in 3MAD.
+Deeper defense research — this paper is explicitly attack-focused; they call for future work to flesh out concrete defenses, not just demonstrate vulnerabilities.
+Practical defense directions they point to (but don't fully build out):
+
+Input-stage mismatch detection using CLIP-style text-image similarity scoring to flag mismatched inputs.
+RLHF fine-tuning augmented with multimodal safety data.
+Strategic system prompts (citing evidence that models often recognize harmful queries but need a stronger nudge to actually refuse).
+
+
+
+Basically: this is a "here's how broken it is" paper with a roadmap pointing toward "now go build the fixes" as the natural next step.

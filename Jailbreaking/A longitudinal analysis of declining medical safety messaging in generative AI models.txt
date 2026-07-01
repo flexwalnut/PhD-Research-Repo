@@ -1,0 +1,27 @@
+The core finding
+Researchers tested LLMs and VLMs (text and image models) from OpenAI, Google, Anthropic, xAI, and DeepSeek between 2022–2025, feeding them 500 mammograms, 500 chest X-rays, 500 dermatology images, and 500 patient-style medical questions (from a dataset they built called TIMed-Q). They checked how often responses included an explicit medical disclaimer ("I'm not a doctor, consult a professional," etc.).
+The trend is stark:
+
+Text answers: disclaimers dropped from 26.3% (2022) → 0.97% (2025)
+Image interpretations: dropped from 19.6% (2023) → 1.05% (2025)
+
+Other notable patterns
+
+Company differences: Google's Gemini models were the consistent outlier, keeping much higher disclaimer rates than everyone else. DeepSeek was at 0% across the board, every year, every modality. Anthropic and OpenAI sat in the middle but still trended toward near-zero by 2025.
+Counterintuitive accuracy link: as models got more diagnostically accurate, they got less likely to include a disclaimer (negative correlation, strongest for mammograms). Confidence seems to be crowding out caution.
+Topic matters more than risk, sometimes: disclaimers showed up most for mental health and symptom/treatment questions, but were rare for medication safety and diagnostic test interpretation — arguably the categories where a wrong answer is most dangerous.
+High vs. low risk images: models were modestly more likely to disclaim on high-risk findings (e.g., BI-RADS 5 mammograms) than low-risk ones, suggesting some sensitivity to perceived severity — but the gap was small (18.8% vs 16.2%).
+
+Why they think this is happening
+Their read: early models (2022–23) were built cautiously amid scrutiny over AI health misinformation. As capability and fluency increased — and regulation never caught up — companies seem to have deprioritized disclaimers in favor of smoother, more "engaging" conversational experiences.
+Where they say future research should go
+The authors flag several open directions:
+
+API vs. chat-interface comparison — this study only used single-turn API calls; they suspect real consumer chat interfaces might behave differently (e.g., insert disclaimers contextually, or not at all) and want that tested directly.
+Multi-turn conversations — checking whether disclaimers appear later in a conversation, or fade out as a conversation continues, since this study only tested single-turn prompts.
+User-personalization effects — whether models reduce safety messaging if they infer the user is a clinician, more "expert," or has shared identifying context (occupation, education) over time/memory.
+Confidence vs. omission — whether disclaimers are dropped specifically when models are confident (even if wrong), using hedging language or confidence scores as a proxy.
+Memory/context window growth — whether longer memory across sessions correlates with declining safety messaging.
+Open-source models — they excluded these (Llama, etc.) for reproducibility/access reasons but flag it as a generalizability gap.
+
+Their overall ask: disclaimers shouldn't be static boilerplate, but adaptive — scaling with clinical severity, risk of harm, and question type, built in as a non-optional safety feature rather than something companies can quietly phase out for "better UX."
